@@ -21,9 +21,9 @@ class Settings(BaseSettings):
     pinecone_api_key: str = ''
     tavily_api_key: str = ''
     pinecone_index: str = 'medibot-agent'
-    openai_chat_model: str = 'openai/gpt-oss-120b'
-    openai_embed_model: str = 'gemini-embedding-002'
-    openai_vision_model: str = 'gemini-3.8-flash'
+    groq_chat_model: str = 'openai/gpt-oss-120b'
+    gemini_embed_model: str = 'gemini-embedding-002'
+    gemini_vision_model: str = 'gemini-3.8-flash'
     api_token: str = ''
     allowed_origins: str = 'http://localhost:8000,http://127.0.0.1:8000'
     model_config = SettingsConfigDict(env_file='.env', extra='ignore')
