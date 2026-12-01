@@ -16,12 +16,11 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    groq_api_key: str = ''
     gemini_api_key: str = ''
     pinecone_api_key: str = ''
     tavily_api_key: str = ''
     pinecone_index: str = 'medibot-agent'
-    groq_chat_model: str = 'openai/gpt-oss-120b'
+    gemini_chat_model: str = 'gemini-3.5-flash-lite'
     gemini_embed_model: str = 'gemini-embedding-002'
     gemini_vision_model: str = 'gemini-3.5-flash-lite'
     api_token: str = ''
