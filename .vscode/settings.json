@@ -1,3 +1,20 @@
 {
-    "sqltools.connections": []
+    "sqltools.connections": [
+        {
+            "pgOptions": {
+                "ssl": {
+                    "rejectUnauthorized": true,
+                    "ca": "C:\\Users\\mahes\\Downloads\\global-bundle.pem"
+                }
+            },
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "medibot-memory.cu1oka4wu6i7.us-east-1.rds.amazonaws.com",
+            "port": 5432,
+            "driver": "PostgreSQL",
+            "name": "MediBot PostgreSQL",
+            "database": "postgres",
+            "username": "medibot_admin"
+        }
+    ]
 }
