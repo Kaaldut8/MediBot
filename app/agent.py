@@ -1,8 +1,9 @@
 
-import sqlite3
+import psycopg
+from psycopg.rows import dict_row
 from typing import TypedDict
 from langgraph.graph import StateGraph, END
-from langgraph.checkpoint.sqlite import SqliteSaver
+from langgraph.checkpoint.postgres import PostgresSaver
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.messages import SystemMessage, HumanMessage, AIMessage
 from tavily import TavilyClient
@@ -83,8 +84,11 @@ builder.add_conditional_edges('route',lambda s:s['route'],{'web':'web','answer':
 builder.add_edge('web','answer')
 builder.add_edge('answer',END)
 
-# SQLite persistent state memory
-conn = sqlite3.connect("medical_memory.db", check_same_thread=False)
-memory = SqliteSaver(conn)
+# PostgreSQL persistent state memory
+if not settings.database_url:
+    raise ValueError("DATABASE_URL is missing from .env")
+conn = psycopg.connect(settings.database_url, row_factory=dict_row, connect_timeout=10, autocommit=True)
+memory = PostgresSaver(conn)
+memory.setup()
 
 graph = builder.compile(checkpointer=memory)

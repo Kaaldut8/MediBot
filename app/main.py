@@ -67,7 +67,7 @@ def chat(
 
     history=[x for x in payload.history if x.get('role') in ('user','assistant') and isinstance(x.get('content'),str)][:10]
 
-    # SQLite persistent memory: reuse the same conversation thread
+    # PostgreSQL persistent memory: reuse the same conversation thread
     thread_id = conversation_id or str(uuid4())
     config = {"configurable": {"thread_id": thread_id}}
 

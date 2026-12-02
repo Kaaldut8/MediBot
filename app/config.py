@@ -25,6 +25,7 @@ class Settings(BaseSettings):
     gemini_vision_model: str = 'gemini-3.5-flash-lite'
     api_token: str = ''
     allowed_origins: str = 'http://localhost:8000,http://127.0.0.1:8000'
+    database_url: str = ''
     model_config = SettingsConfigDict(env_file='.env', extra='ignore')
 
 
