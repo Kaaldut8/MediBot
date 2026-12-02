@@ -184,6 +184,8 @@ jobs:
 
       - name: Validate Application Secrets
         env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_REGION: ${{ secrets.AWS_REGION }}
 
           PINECONE_API_KEY: ${{ secrets.PINECONE_API_KEY }}
@@ -205,6 +207,8 @@ jobs:
           set -euo pipefail
 
           REQUIRED=(
+            AWS_ACCESS_KEY_ID
+            AWS_SECRET_ACCESS_KEY
             AWS_REGION
             PINECONE_API_KEY
             PINECONE_INDEX
@@ -244,6 +248,8 @@ jobs:
           IMAGE: ${{ steps.image.outputs.image }}
 
           # AWS
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           AWS_REGION: ${{ secrets.AWS_REGION }}
           AWS_DEFAULT_REGION: ${{ secrets.AWS_REGION }}
 
@@ -273,8 +279,6 @@ jobs:
           docker run -d \
             --name medibot-ai \
             --restart unless-stopped \
-            -e AWS_REGION \
-            -e AWS_DEFAULT_REGION \
             -e GEMINI_API_KEY \
             -e GEMINI_CHAT_MODEL \
             -e GEMINI_EMBED_MODEL \
